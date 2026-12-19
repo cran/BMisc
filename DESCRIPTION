@@ -1,7 +1,7 @@
 Package: BMisc
 Title: Miscellaneous Functions for Panel Data, Quantiles, and Printing
         Results
-Version: 1.4.11
+Version: 1.4.12
 Authors@R: c(
     person("Brantly", "Callaway", email = "brantly.callaway@uga.edu", role = c("aut", "cre")),
     person("Grant", "McDermott", role = "ctb", email = "contact@grantmcdermott.com"),
@@ -11,7 +11,7 @@ Description: These are miscellaneous functions for working with panel data, quan
 Depends: R (>= 4.1.0)
 Imports: data.table, Rcpp
 License: GPL-3
-Suggests: testthat (>= 3.0.0), plm, tibble, caret
+Suggests: testthat (>= 3.0.0), plm, tibble
 Encoding: UTF-8
 Config/testthat/edition: 3
 LinkingTo: Rcpp, RcppArmadillo
@@ -19,10 +19,10 @@ URL: https://bcallaway11.github.io/BMisc/
 BugReports: https://github.com/bcallaway11/BMisc/issues
 Config/roxygen2/version: 8.1.1
 NeedsCompilation: yes
-Packaged: 2026-11-20 17:05:29 UTC; bmc43193
+Packaged: 2026-12-19 04:27:40 UTC; bmc43193
 Author: Brantly Callaway [aut, cre],
   Grant McDermott [ctb],
   Kyle Butts [ctb]
 Maintainer: Brantly Callaway <brantly.callaway@uga.edu>
 Repository: CRAN
-Date/Publication: 2026-11-20 18:40:02 UTC
+Date/Publication: 2026-12-19 09:20:02 UTC

@@ -11,7 +11,7 @@
 [![CRAN
 version](https://www.r-pkg.org/badges/version/BMisc?color=blue.png)](https://cran.r-project.org/package=BMisc)
 [![Development
-version](https://img.shields.io/badge/devel%20version-1.4.11-blue.svg)](https://github.com/bcallaway11/BMisc)
+version](https://img.shields.io/badge/devel%20version-1.4.12-blue.svg)](https://github.com/bcallaway11/BMisc)
 [![CRAN
 checks](https://badges.cranchecks.info/summary/BMisc.svg)](https://cran.r-project.org/web/checks/check_results_BMisc.html)
 [![Last
@@ -113,10 +113,10 @@ programmatically.
 ff <- y ~ x1 + x2 + x3
 rhs(ff)
 #> ~x1 + x2 + x3
-#> <environment: 0x562e8dc4a510>
+#> <environment: 0x5eb171b26848>
 toformula("y", c("x1", "x2", "x3"))
 #> y ~ x1 + x2 + x3
-#> <environment: 0x562e8dc962f0>
+#> <environment: 0x5eb171b70dd0>
 ```
 
 ## Example 5: Working with lists

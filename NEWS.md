@@ -1,3 +1,11 @@
+# BMisc 1.4.12
+
+  * `drop_collinear()` no longer needs the caret package. It finds collinear
+    columns with base R's pivoted QR decomposition, the same approach as
+    `caret::findLinearCombos()`, so the same columns are dropped. It also now
+    returns a one-column matrix, rather than a vector, when only one column
+    is left. caret is no longer a suggested package.
+
 # BMisc 1.4.11
 
   * Bug fix: `get_group()` returned the period of a unit's first treated

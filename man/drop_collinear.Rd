@@ -10,18 +10,22 @@ drop_collinear(matrix)
 \item{matrix}{a matrix for which the function will remove collinear columns}
 }
 \value{
-a matrix with collinear columns removed
+a matrix with collinear columns removed; a warning names the
+dropped columns.
 }
 \description{
 A function to check for multicollinearity and drop collinear terms
 from a matrix
 }
-\examples{
-\donttest{
-  if (requireNamespace("caret", quietly = TRUE)) {
-    X <- cbind(1:5, 2 * (1:5), rnorm(5))
-    colnames(X) <- c("x1", "x2", "x3")
-    drop_collinear(X) ## x2 dropped as collinear with x1
-  }
+\details{
+Collinear columns are found with a QR decomposition with column
+pivoting (\code{\link[base:qr]{base::qr()}}): the first \code{rank} pivoted columns are linearly
+independent, and each remaining column is a linear combination of them and
+is dropped.  This is the same approach as \code{caret::findLinearCombos()},
+which earlier versions of this function used.
 }
+\examples{
+X <- cbind(1:5, 2 * (1:5), c(2, 7, 1, 8, 3))
+colnames(X) <- c("x1", "x2", "x3")
+drop_collinear(X) ## x2 dropped as collinear with x1
 }

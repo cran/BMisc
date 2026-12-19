@@ -1,3 +1,12 @@
+# =============================================================================
+# Title: Tests for miscellaneous utilities
+# Description: Tests for mv_mult, t2orig, orig2t, weighted_combine_list,
+#   multiplier_bootstrap, drop_collinear and other utility functions.
+# Author: Brant Callaway
+# Last update: 2026-11-23
+# Date created: 2026-05-24
+# =============================================================================
+
 # Tests for miscellaneous and Rcpp utility functions
 
 # mv_mult, t2orig, orig2t, weighted_combine_list: deterministic outputs
@@ -104,4 +113,31 @@ test_that("multiplier_bootstrap methods agree for the same seed", {
     multiplier_bootstrap(inf_func, b, method = "nope"),
     "should be one of"
   )
+})
+
+# drop_collinear: QR-based; should drop the same columns caret did
+test_that("drop_collinear drops linearly dependent columns and keeps the rest", {
+  x <- c(1.2, -0.4, 2.3, 0.7, -1.1, 0.3)
+  z <- c(0.5, 1.9, -0.8, 0.1, 1.4, -2.0)
+
+  # nothing collinear: returned unchanged, no warning
+  X <- cbind(x1 = x, x2 = z)
+  expect_no_warning(out <- drop_collinear(X))
+  expect_identical(out, X)
+
+  # x2 = 2 * x1: x2 dropped, with a warning naming it
+  X <- cbind(x1 = x, x2 = 2 * x, x3 = z)
+  expect_warning(out <- drop_collinear(X), "x2")
+  expect_identical(colnames(out), c("x1", "x3"))
+
+  # two separate linear combinations
+  X <- cbind(a = x, b = 2 * x, c = z, d = z - x)
+  out <- suppressWarnings(drop_collinear(X))
+  expect_identical(colnames(out), c("a", "c"))
+
+  # a single remaining column stays a matrix
+  X <- cbind(a = x, b = 3 * x)
+  out <- suppressWarnings(drop_collinear(X))
+  expect_true(is.matrix(out))
+  expect_identical(colnames(out), "a")
 })

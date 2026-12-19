@@ -4,7 +4,7 @@
 #   distribution helpers (weighted ECDFs, quantiles, combining ECDFs), time
 #   recoding (orig2t/t2orig), and formula utilities.
 # Author: Brant Callaway
-# Last update: 2026-11-20
+# Last update: 2026-11-23
 # Date created: 2017-02-07
 # =============================================================================
 
@@ -1917,33 +1917,35 @@ orig2t <- function(orig, original_time.periods) {
 #' @title drop_collinear
 #' @description A function to check for multicollinearity and drop collinear terms
 #'  from a matrix
+#' @details Collinear columns are found with a QR decomposition with column
+#'  pivoting ([base::qr()]): the first `rank` pivoted columns are linearly
+#'  independent, and each remaining column is a linear combination of them and
+#'  is dropped.  This is the same approach as `caret::findLinearCombos()`,
+#'  which earlier versions of this function used.
 #' @param matrix a matrix for which the function will remove collinear columns
 #' @examples
-#' \donttest{
-#'   if (requireNamespace("caret", quietly = TRUE)) {
-#'     X <- cbind(1:5, 2 * (1:5), rnorm(5))
-#'     colnames(X) <- c("x1", "x2", "x3")
-#'     drop_collinear(X) ## x2 dropped as collinear with x1
-#'   }
-#' }
-#' @return a matrix with collinear columns removed
+#' X <- cbind(1:5, 2 * (1:5), c(2, 7, 1, 8, 3))
+#' colnames(X) <- c("x1", "x2", "x3")
+#' drop_collinear(X) ## x2 dropped as collinear with x1
+#' @return a matrix with collinear columns removed; a warning names the
+#'  dropped columns.
 #' @export
 drop_collinear <- function(matrix) {
-  if (!requireNamespace("caret", quietly = TRUE)) {
-    stop("Package 'caret' is required for drop_collinear(). Install it with install.packages('caret').")
-  }
-  # Find the columns that are collinear
-  collinear_info <- caret::findLinearCombos(matrix)
+  # pivoted QR: columns pivot[1:rank] span the column space, the rest are
+  # linear combinations of them (qr()'s default tolerance, 1e-7)
+  qr_matrix <- qr(matrix)
 
-  if (!is.null(collinear_info$remove)) {
+  if (qr_matrix$rank < ncol(matrix)) {
+    remove <- sort(qr_matrix$pivot[(qr_matrix$rank + 1):ncol(matrix)])
+
     # Extract the names of the columns to be removed
-    dropped_covariates <- colnames(matrix)[collinear_info$remove]
+    dropped_covariates <- colnames(matrix)[remove]
 
     # Print a warning message with the names of the dropped covariates
     warning("The following covariates were dropped due to collinearity: ", paste(dropped_covariates, collapse = ", "))
 
-    # Drop the collinear columns
-    matrix <- matrix[, -collinear_info$remove]
+    # Drop the collinear columns; drop = FALSE keeps a one-column result a matrix
+    matrix <- matrix[, -remove, drop = FALSE]
   }
 
   return(matrix)

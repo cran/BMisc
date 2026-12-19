@@ -1,12 +1,12 @@
-2bb3927739658807c685e12f8c782c5d *DESCRIPTION
+097e3cad90d10cb59617a2a9026c902f *DESCRIPTION
 ab9b4d12116c38de11821f86f486b747 *NAMESPACE
-036858f5f77fc85b6e73c8575909bb90 *NEWS.md
-cd574f003ecc9687fc14359a04843a10 *R/BMisc.R
+7268cd68194d5be6835f8a6240d5edfc *NEWS.md
+8897c636aaac390996da14a6a2045b77 *R/BMisc.R
 896539b78b143f70f7ee5840fe94576a *R/RcppExports.R
 63aa2f420291f3fd33a5ca68c0f50c48 *R/imports.R
 1ce464ed94bfab1e50526e52b2356928 *R/multiplier_bootstrap.R
-9bf06e51728a7a4f13abee2c055e7e78 *README.md
-14c4437a109e4aac2030698e18b2c155 *inst/CITATION
+963f1b4b1f8cf554bd967fd07ba79db2 *README.md
+6291dbc3c9712d2fe06ef5095f1a1789 *inst/CITATION
 266401a8a6ad95f75f7cfc3163d29192 *man/BMisc.Rd
 1c674393d1037e8810f12f7528204068 *man/TorF.Rd
 2eba25901c31632142f8272aeee78199 *man/addCovToFormla.Rd
@@ -23,7 +23,7 @@ ecebb942f03ad640c77a026360c143aa *man/compare_binary.Rd
 61af9844cbd0aaf74039174f75722a96 *man/compare_binary_inner.Rd
 95ff3cc10088281d82f31ca7498fa29d *man/cs2panel.Rd
 2cb16a3be84bea60a5360f0d55ced38d *man/dropCovFromFormla.Rd
-0521499c60e017600f53a575c6597ba0 *man/drop_collinear.Rd
+48e65e728e451fcdfa19ed9e8ebc3882 *man/drop_collinear.Rd
 5ba443a12fb690517ce8ef03b8e6723a *man/drop_cov_from_formula.Rd
 679433fbaeccfda1a42c096386676368 *man/element_wise_mult.Rd
 23192f379ebd68f5ba2347cd146a4c36 *man/figures/logo.png
@@ -91,4 +91,4 @@ d1ecfdeff488b278363f1f8333ec3726 *src/RcppExports.cpp
 b909562afe5de68bb08eaf2a29006b7d *tests/testthat/test-distributions.R
 62ff3d90a7a61246335fb03f00f2f561 *tests/testthat/test-formula.R
 4ca2a7303ebe0b3e394d73f32e969d8e *tests/testthat/test-panel.R
-d771c1af959ba4b5cef4315252df274e *tests/testthat/test-utils.R
+42e8e8a9ed663c497354b500dd96d536 *tests/testthat/test-utils.R
